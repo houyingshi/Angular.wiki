@@ -174,3 +174,38 @@ export class UserListComponent implements OnInit {
 
 将组件添加app.component.html中，查看浏览器执行结果。
 
+五、组合使用user-item和user-list
+
+修改user-item的name参数使用外部输入
+```
+import { Component, OnInit, Input } from '@angular/core';
+
+@Component({
+  selector: 'app-user-item',
+  templateUrl: './user-item.component.html',
+  styleUrls: ['./user-item.component.css']
+})
+export class UserItemComponent implements OnInit {
+  @Input()
+  name!: string;
+
+  constructor() { 
+    
+  }
+
+  ngOnInit(): void {
+  }
+
+}
+
+```
+
+修改user-list的模板
+```
+<ul>
+    <app-user-item *ngFor="let name of names" [name]="name"></app-user-item>
+</ul>
+
+```
+
+保存查看浏览器执行情况。
